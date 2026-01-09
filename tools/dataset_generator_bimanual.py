@@ -184,17 +184,18 @@ def get_bimanual_tasks():
 
 @click.command()
 @filepath_option("--save_path", default="/tmp/rlbench_data/",  help="Where to save the demos.")
-@choice_option('--tasks', type=click.Choice(get_bimanual_tasks()), multiple=True, help='The tasks to collect. If empty, all tasks are collected.')
+@click.option('--tasks', type=click.Choice(get_bimanual_tasks()), multiple=True, help='The tasks to collect. If empty, all tasks are collected.')
 @click.option("--episodes_per_task", default=10, help="The number of episodes to collect per task.", prompt="Number of episodes")
 @click.option("--all_variations", is_flag=True, default=True, help="Include all variations when sampling epsiodes")
 #@click.option("--variations", default=-1, help="Number of variations to collect per task. -1 for all.")
 @click.option("--headless/--no-headless", default=True, is_flag=True, help='Hide the simulator window')
 #@click.option("--color-robot/--no-color-robot", default=False, is_flag=True, help='Colorize')
-@choice_option('--image-size', type=click.Choice(["128x128", "256x256", "640x480"]), multiple=False, help='Select the image_size (width, height)')
+@click.option('--image-size', type=click.Choice(["128x128", "256x256", "640x480"]), multiple=False, help='Select the image_size (width, height)')
 def main(save_path, tasks, episodes_per_task, all_variations, headless, image_size):
 
     # ..todo check if already exits
-
+    tasks = get_bimanual_tasks()
+    image_size = '128x128'
     mp.set_start_method("spawn")
 
     logging.basicConfig(level=logging.INFO, handlers=[RichHandler()])
